@@ -177,103 +177,9 @@
 @keyframes slotCatIdle{0%,100%{transform:translate3d(0,0,0) rotate(-1.4deg)}50%{transform:translate3d(0,-3px,0) rotate(1.4deg)}}
 @keyframes slotCatSpin{0%,100%{transform:translate3d(0,0,0) rotate(-5deg) scale(1)}25%{transform:translate3d(-4px,-4px,0) rotate(5deg) scale(1.025)}50%{transform:translate3d(0,-7px,0) rotate(-4deg) scale(1.035)}75%{transform:translate3d(4px,-3px,0) rotate(5deg) scale(1.02)}}
 @keyframes slotCatWin{0%{transform:translate3d(0,0,0) rotate(-4deg) scale(1)}32%{transform:translate3d(0,-24px,0) rotate(7deg) scale(1.08)}52%{transform:translate3d(0,-16px,0) rotate(-6deg) scale(1.055)}72%{transform:translate3d(0,1px,0) rotate(3deg) scale(.985)}100%{transform:translate3d(0,0,0) rotate(0) scale(1)}}
-</style><style>
-#slotCatCanvas.slot-cat-canvas {
-    transform-origin: 50% 88%;
-    will-change: transform;
-    animation: slotHawaiiIdle 2.6s ease-in-out infinite;
-}
-
-#slotCatCanvas.slot-cat-canvas.is-spinning {
-    animation: slotHawaiiSpin .38s ease-in-out infinite;
-}
-
-#slotCatCanvas.slot-cat-canvas.is-winning {
-    animation: slotHawaiiWin 2s cubic-bezier(.2,.8,.25,1) both;
-}
-
-@keyframes slotHawaiiIdle {
-    0%, 100% {
-        transform: translate3d(0,0,0) rotate(-1.3deg) scale(1);
-    }
-    50% {
-        transform: translate3d(0,-3px,0) rotate(1.3deg) scale(1.018);
-    }
-}
-
-@keyframes slotHawaiiSpin {
-    0%, 100% {
-        transform: translate3d(0,0,0) rotate(-5deg) scale(1);
-    }
-    25% {
-        transform: translate3d(-3px,-7px,0) rotate(4deg) scale(1.025);
-    }
-    50% {
-        transform: translate3d(0,-11px,0) rotate(-3deg) scale(1.04);
-    }
-    75% {
-        transform: translate3d(3px,-6px,0) rotate(5deg) scale(1.025);
-    }
-}
-
-@keyframes slotHawaiiWin {
-    0% {
-        transform: translate3d(0,0,0) rotate(-4deg) scale(1);
-    }
-    25% {
-        transform: translate3d(0,-30px,0) rotate(7deg) scale(1.12);
-    }
-    45% {
-        transform: translate3d(0,-17px,0) rotate(-5deg) scale(1.08);
-    }
-    65% {
-        transform: translate3d(0,2px,0) rotate(3deg) scale(.98);
-    }
-    80% {
-        transform: translate3d(0,-7px,0) rotate(-1deg) scale(1.03);
-    }
-    100% {
-        transform: translate3d(0,0,0) rotate(0) scale(1);
-    }
-}
 </style>
 
-<style>
-#slotCatCanvas.slot-cat-image {
-    transform-origin: 50% 88% !important;
-    will-change: transform !important;
-    animation: slotHawaiiIdle 2.6s ease-in-out infinite !important;
-}
 
-#slotCatCanvas.slot-cat-image.is-spinning {
-    animation: slotHawaiiSpin .38s ease-in-out infinite !important;
-}
-
-#slotCatCanvas.slot-cat-image.is-winning {
-    animation: slotHawaiiWin 2s cubic-bezier(.2,.8,.25,1) both !important;
-}
-
-@keyframes slotHawaiiIdle {
-    0%, 100% { transform: translate3d(0,0,0) rotate(-2deg) scale(1); }
-    50% { transform: translate3d(0,-5px,0) rotate(2deg) scale(1.025); }
-}
-
-@keyframes slotHawaiiSpin {
-    0%, 100% { transform: translate3d(0,0,0) rotate(-6deg) scale(1); }
-    25% { transform: translate3d(-4px,-8px,0) rotate(5deg) scale(1.03); }
-    50% { transform: translate3d(0,-13px,0) rotate(-4deg) scale(1.05); }
-    75% { transform: translate3d(4px,-7px,0) rotate(6deg) scale(1.03); }
-}
-
-@keyframes slotHawaiiWin {
-    0% { transform: translate3d(0,0,0) rotate(-4deg) scale(1); }
-    25% { transform: translate3d(0,-30px,0) rotate(7deg) scale(1.12); }
-    45% { transform: translate3d(0,-17px,0) rotate(-5deg) scale(1.08); }
-    65% { transform: translate3d(0,2px,0) rotate(3deg) scale(.98); }
-    80% { transform: translate3d(0,-7px,0) rotate(-1deg) scale(1.03); }
-    100% { transform: translate3d(0,0,0) rotate(0) scale(1); }
-}
-</style>
 <style>
 .slot-reel.is-spinning .slot-symbol {
     text-shadow:
@@ -345,6 +251,10 @@
 @media(max-width:760px){.mines-layout{grid-template-columns:1fr;padding:14px;gap:18px}.mines-panel{grid-template-columns:1fr 1fr}.mines-panel .mines-label,.mines-panel .mines-bet-wrap,.mines-panel .mines-options,.mines-panel .mines-info{grid-column:1/-1}.mines-play,.mines-cashout{min-width:0}.mines-grid{gap:8px}.mines-cell{border-radius:12px;box-shadow:inset 1px 1px 0 #ffffff0d,0 4px 0 #0b0e13}.mines-top{align-items:flex-start}.mines-heading{align-items:flex-start;flex-direction:column-reverse;gap:10px}}
 @media(max-width:390px){.mines-layout{padding:10px}.mines-grid{gap:6px}.mines-cell{border-radius:10px}.mines-top{gap:8px}.mines-balance{padding:9px;font-size:13px}.mines-panel{gap:10px}.mines-play,.mines-cashout{padding:10px 6px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.mines-screen *{animation:none!important;transition:none!important}}
+</style>
+<style>
+.mines-star-particle{position:fixed;z-index:9999;pointer-events:none;font-size:20px;color:#ffd54f;text-shadow:0 0 10px #ffb300aa,0 2px 4px #0008;animation:mines-star-fly .85s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes mines-star-fly{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0deg)}70%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.2) rotate(var(--rot))}}
 </style>
 </head><body><aside><div class="logo">play<em>loft.</em></div><small>АРКАДНЫЙ ЗАЛ</small><nav id="nav"></nav><footer>Бесплатные игры · Без ставок<br>Демонстрационная версия 12.0</footer></aside><main><header><span class="muted" id="crumb">Главная</span><div class="header-actions"><span class="pill collection-pill" id="collectionCounter" aria-label="Количество сохранённых скинов">Коллекция: 0</span><button class="ghost" onclick="go('profile')">◉ <span id="username">Гость</span></button></div></header><div id="view"></div><section class="mines-screen" id="screen-mines" hidden aria-labelledby="minesTitle">
   <div class="mines-top">
@@ -5448,9 +5358,26 @@ save();go('showcase');window.MinesGame = (() => {
     const prize = Math.round((game.bet * game.multiplier + Number.EPSILON) * 100) / 100;
 
     game.phase = 'over';
-    state.stars = Math.round((Number(state.stars) + prize) * 100) / 100;
+    game.reveal = true;
+state.stars = Math.round((Number(state.stars) + prize) * 100) / 100;
     game.message = `ВЫИГРЫШ ${money(prize)} ★ ЗАЧИСЛЕН НА БАЛАНС`;
-    game.result = 'win';
+    game.result = 'win';    const btn = el('minesCashout');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement('div');
+        s.textContent = '★';
+        s.style.cssText = `position:fixed;left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;z-index:999999;pointer-events:none;font-size:22px;color:#ffd54f;text-shadow:0 0 10px #ffb300`;
+        document.documentElement.appendChild(s);
+        const tx = (Math.random() - 0.5) * 240;
+        const ty = -80 - Math.random() * 150;
+        const rot = (Math.random() - 0.5) * 360;
+        s.animate([
+          { transform: 'translate(-50%,-50%) scale(0.4) rotate(0deg)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(1.25) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: 850, easing: 'cubic-bezier(.16,.84,.44,1)' }).onfinish = () => s.remove();
+      }
+    }
 
     save();
     paint();
@@ -5544,61 +5471,5 @@ save();go('showcase');window.MinesGame = (() => {
     cashOut
   };
 })();
-</script><script>
-(() => {
-    const getCat = () => document.getElementById('slotCatCanvas');
-    let winTimer;
-
-    const originalSpin = window.spinSlot;
-    window.spinSlot = function (...args) {
-        const cat = getCat();
-
-        clearTimeout(winTimer);
-        cat?.classList.remove('is-winning');
-
-        const result = originalSpin.apply(this, args);
-
-        if (result === true) {
-            cat?.classList.add('is-spinning');
-        } else if (!playloftSlot.spinning) {
-            cat?.classList.remove('is-spinning');
-        }
-
-        return result;
-    };
-
-    const originalFinish = window.finishSlotSpin;
-    window.finishSlotSpin = function (token) {
-        const pending = playloftSlot.pending;
-        const validFinish = pending?.token === token;
-        const result = originalFinish.apply(this, arguments);
-
-        if (!validFinish) return result;
-
-        const cat = getCat();
-        cat?.classList.remove('is-spinning');
-
-        if (cat && pending.prize > 0) {
-            cat.classList.add('is-winning');
-
-            clearTimeout(winTimer);
-            winTimer = setTimeout(() => {
-                cat.classList.remove('is-winning');
-            }, 2000);
-        }
-
-        return result;
-    };
-
-    const originalStop = window.stopSlot;
-    window.stopSlot = function (...args) {
-        clearTimeout(winTimer);
-
-        const cat = getCat();
-        cat?.classList.remove('is-spinning', 'is-winning');
-
-        return originalStop.apply(this, args);
-    };
-})();ы
 </script>
 </body></html>

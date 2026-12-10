@@ -868,9 +868,8 @@ const PlayloftUI = (() => {
       ${symbol && symbol !== 'arrow' ? icon(symbol) : ''}<span>${label}</span>${symbol === 'arrow' ? icon('arrow') : ''}</button>`;
   }
 
-  function avatar() {
-    return `<img src="${tacticalMascotPoster}" alt="" draggable="false">`;
-  }
+  function avatar(){const s=state.telegramAvatar||tacticalMascotPoster,safe=String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return `<img src="${safe}" alt="" draggable="false">`}
+
 
   function setMenu(open) {
     $('#menuToggle').setAttribute('aria-expanded', String(open));
@@ -1294,15 +1293,28 @@ function sync(){
  return{light(){const now=performance.now();if(now-lastLight<45)return;lastLight=now;impact('light')},medium(){impact('medium')},success(){notify('success')},error(){notify('error')}};
 })();
 function initTelegramWebApp(){
- const tg=window.Telegram?.WebApp;if(!tg)return;
- try{tg.ready?.()}catch(e){}
- try{tg.expand?.()}catch(e){}
- try{
-  const user=tg.initDataUnsafe?.user;if(!user||state.nameManual||(state.name!=='Гость'&&state.nameSource!=='telegram'))return;
-  const name=[user.first_name,user.last_name].filter(Boolean).join(' ').trim();
-  if(name){state.name=name;state.nameSource='telegram';save()}
- }catch(e){}
+  const tg=window.Telegram?.WebApp;
+  if(!tg)return;
+  try{tg.ready?.()}catch(e){}
+  try{tg.expand?.()}catch(e){}
+  try{tg.setHeaderColor?.('#14171d')}catch(e){}
+  try{tg.setBackgroundColor?.('#14171d')}catch(e){}
+  try{
+    const u=tg.initDataUnsafe?.user;
+    if(!u||state.nameManual||(state.name!=='Гость'&&state.nameSource!=='telegram'))return;
+    const full=[u.first_name,u.last_name].filter(Boolean).join(' ').trim();
+    const uname=String(u.username||'').replace(/^@+/,'').trim();
+    const name=(full||(uname?`@${uname}`:'')).slice(0,24);
+    let pic='';
+    if(u.photo_url){try{const url=new URL(String(u.photo_url),location.href);if(url.protocol==='https:')pic=url.href}catch(e){}}
+    if(name){state.name=name;state.nameSource='telegram'}
+    state.telegramAvatar=pic;
+    save();
+    const ha=$('#headerAvatar');
+    if(ha)ha.innerHTML=avatar();
+  }catch(e){}
 }
+
 
 
 
@@ -6241,7 +6253,8 @@ function spinRandomSkin(){
  const n=skinGallery.length;
  if(current!=='showcase'||openState!=='idle'||(selectedMode==='FREE'&&freeRemaining()>0))return;
  if(!n){$('#loftStatus').textContent='Нет доступных предметов. Повторите попытку позже.';updateInterface();return}
- const token=session;spinSession=token;spinCommitted=false;anticipationDone=false;$('#reelRows')?.classList.remove('is-anticipating');openState='spinning';PlayloftAudio.spinStart();
+ const token=session;spinSession=token;spinCommitted=false;anticipationDone=false;$('#reelRows')?.classList.remove('is-anticipating');openState='spinning';PlayloftAudio.spinStart();PlayloftHaptic.light();
+
 clearInterval(bubbleTimer);clearInterval(cooldownTimer);clearTimeout(spinFinishTimer);clearInterval(spinWatchdog);cancelAnimationFrame(reelAnimationFrame);
  $('#purpleBubble').textContent='Погнали! Удача любит смелых!';$('#loftStatus').textContent=modeCount()>1?`Запускаем ${modeCount()} лент…`:'Лента ускоряется…';$('#glassCracks').replaceChildren();$('#moneyParticles').replaceChildren();$('#studioStage').classList.remove('is-winner');
  const reduce=false;spinDuration=reduce?0:STUDIO_CONFIG.spinMs;spinStart=performance.now();spinPausedAt=0;lastCenterUpdate=0;

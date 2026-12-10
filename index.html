@@ -882,7 +882,14 @@ const PlayloftUI = (() => {
     $('#view').focus({ preventScroll: true });
   }
 
-  function mountShell() {
+  function mountShell() {  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+  if (tgUser) {
+    const tgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username;
+    if (tgName && (!state.name || state.name === 'Гость')) state.name = tgName.slice(0, 24);
+    if (tgUser.photo_url) state.telegramAvatar = tgUser.photo_url;
+    save();
+  }
+
     $('#collectionIcon').innerHTML = icon('layers');
     $('#headerAvatar').innerHTML = avatar();
     $('#menuToggle').addEventListener('click', () => {

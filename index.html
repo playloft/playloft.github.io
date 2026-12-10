@@ -1288,7 +1288,8 @@ function sync(){
 })();window.PlayloftHaptic=(()=>{
  let lastLight=-Infinity;
  const api=()=>{try{return window.Telegram?.WebApp?.HapticFeedback||null}catch(e){return null}};
- const impact=level=>{try{const h=api();if(h&&typeof h.impactOccurred==='function')h.impactOccurred(level)}catch(e){}};
+const impact=level=>{try{const h=api();if(h&&typeof h.impactOccurred==='function')h.impactOccurred(level);if(navigator.vibrate)navigator.vibrate(level==='heavy'?45:level==='medium'?28:15)}catch(e){}};
+
  const notify=type=>{try{const h=api();if(h&&typeof h.notificationOccurred==='function')h.notificationOccurred(type)}catch(e){}};
  return{light(){const now=performance.now();if(now-lastLight<45)return;lastLight=now;impact('light')},medium(){impact('medium')},success(){notify('success')},error(){notify('error')}};
 })();

@@ -1302,7 +1302,8 @@ function initTelegramWebApp(){
   try{tg.setBackgroundColor?.('#14171d')}catch(e){}
   try{
     const u=tg.initDataUnsafe?.user;
-    if(!u||state.nameManual||(state.name!=='Гость'&&state.nameSource!=='telegram'))return;
+   if(!u||state.nameManual)return;
+
     const full=[u.first_name,u.last_name].filter(Boolean).join(' ').trim();
     const uname=String(u.username||'').replace(/^@+/,'').trim();
     const name=(full||(uname?`@${uname}`:'')).slice(0,24);

@@ -679,7 +679,8 @@
 .loft-public .loft9tile { border-radius: 15px; border-color: #556646; background: #1d2922; overflow-wrap: anywhere; }
 .loft-public .loft9grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); }
 .loft-saved-skin { width: 100%; min-width: 0; }
-.loft-saved-skin .loft-button { width: 100%; margin-top: 7px; }
+.loft-saved-skin .loft-button { width: 100%; margin-top: 7px; }.loft-saved-skin .loft-art img{position:static;inset:auto;display:block;box-sizing:border-box;width:100%;height:100%;max-width:100%;max-height:100%;padding:8px;object-fit:contain}
+
 
 .loft-profile-head {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(13px, 2.2vw, 31px);
@@ -7159,4 +7160,804 @@ PlayloftAudio.safe();PlayloftHaptic.medium();
 </script>
 
 
-</body></html>
+<style>
+#view:has(.pinata-screen){max-width:100%}
+.pinata-mode-card{background:#14171d;border-color:#a3e63555}
+.pinata-mode-card:hover{border-color:#a3e635}
+.pinata-mode-card .pinata-card-art{background:radial-gradient(circle at 50% 44%,#f3ffe4 0,#b9dc8c 25%,#354326 52%,#14171d 78%)}
+.pinata-mode-card .pinata-card-art img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;filter:saturate(1.15) contrast(1.04) drop-shadow(0 14px 16px #0006)}
+.pinata-mode-card h3{color:#d9ff9e}
+.pinata-mode-card button{background:#a3e635;color:#17210d}
+.pinata-screen{--pinata-bg:#14171d;--pinata-panel:#1b2028;--pinata-lime:#a3e635;--pinata-text:#f4f7ef;--pinata-muted:#aab4a5;--pinata-lunge:175px;max-width:1060px;margin:0 auto;min-width:0;color:var(--pinata-text)}
+.pinata-screen *{box-sizing:border-box}
+.pinata-screen button{font:inherit;cursor:pointer}
+.pinata-screen button:disabled{cursor:default}
+.pinata-screen [data-tier="normal"]{--tier:#b5f36b;--tier-deep:#4d7c23;--tier-glow:#a3e63588;--tier-ink:#eaffd3}
+.pinata-screen [data-tier="bronze"]{--tier:#dc9464;--tier-deep:#734127;--tier-glow:#c47b4d99;--tier-ink:#ffe4d1}
+.pinata-screen [data-tier="silver"]{--tier:#e5edf5;--tier-deep:#65788c;--tier-glow:#d9e8f599;--tier-ink:#f4f8ff}
+.pinata-screen [data-tier="gold"]{--tier:#ffd84d;--tier-deep:#8b5f08;--tier-glow:#ffd84daa;--tier-ink:#fff4ba}
+.pinata-screen [data-tier="neon"]{--tier:#67e8f9;--tier-deep:#14778d;--tier-glow:#67e8f9aa;--tier-ink:#d7fbff}
+.pinata-screen [data-tier="obsidian"]{--tier:#c084fc;--tier-deep:#4c2478;--tier-glow:#a855f7bb;--tier-ink:#f2e4ff}
+.pinata-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.pinata-heading{display:flex;align-items:center;gap:16px;min-width:0}
+.pinata-back,.pinata-balance{min-height:44px;border:1px solid #ffffff17;border-radius:12px;background:#ffffff08;color:var(--pinata-text);padding:10px 14px}
+.pinata-back:hover{background:#ffffff12}
+.pinata-title{margin:0;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:1px;color:var(--pinata-lime)}
+.pinata-balance{flex:none;color:var(--pinata-lime);font-weight:900;white-space:nowrap}
+.pinata-queue-panel{margin:0 0 14px;padding:14px 16px 16px;border:1px solid #ffffff12;border-radius:18px;background:#12161c}
+.pinata-queue-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.pinata-queue-head h2{margin:0;color:var(--pinata-text);font-size:13px;letter-spacing:1px}
+.pinata-queue-head span{color:var(--pinata-muted);font-size:11px}
+.pinata-queue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pinata-queue-item{position:relative;min-width:0;padding:10px 9px 9px;border:1px solid #ffffff12;border-radius:13px;background:#1b2028;text-align:center;overflow:hidden;transition:border-color .18s ease-out,background .18s ease-out}
+.pinata-queue-item.is-active{border-color:var(--tier);background:linear-gradient(180deg,var(--tier-glow),#1b2028 58%);box-shadow:inset 0 0 20px #ffffff05,0 0 18px #0004}
+.pinata-queue-position{position:absolute;z-index:2;top:7px;left:7px;padding:3px 6px;border-radius:6px;background:#090c10cc;color:var(--pinata-muted);font-size:9px;font-weight:900;letter-spacing:.7px}
+.pinata-queue-item.is-active .pinata-queue-position{background:var(--tier);color:#12170e}
+.pinata-queue-item img{display:block;width:100%;height:72px;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
+.pinata-queue-item strong{display:block;margin-top:2px;color:var(--tier-ink);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinata-queue-price{display:block;margin-top:3px;color:var(--tier);font-size:15px;font-weight:950;white-space:nowrap}
+.pinata-queue-item small{display:block;margin-top:2px;color:var(--pinata-muted);font-size:10px}
+.pinata-stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--tier-glow,#a3e63538);border-radius:22px;background:radial-gradient(circle at 74% 30%,var(--tier-glow,#36442b) 0,transparent 38%),radial-gradient(circle at 25% 55%,#2c3528 0,transparent 42%),var(--pinata-bg);box-shadow:0 24px 70px #0005;transform-origin:50% 50%;will-change:transform}
+.pinata-stage.is-shaking{animation:pinata-stage-shake .44s linear .31s both}
+.pinata-scene{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:end;min-height:440px;padding:20px 26px 0;overflow:hidden}
+.pinata-scene:after{content:'';position:absolute;left:8%;right:8%;bottom:13px;height:24px;border-radius:50%;background:#05070599;filter:blur(13px);z-index:-1}
+.pinata-cat-side{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.pinata-cat-side:before{content:'';position:absolute;inset:12% 2% 0;background:radial-gradient(ellipse at 50% 58%,#eef7df 0,#a5b99a 32%,transparent 68%);opacity:.34}
+.pinata-cat{position:relative;width:min(100%,390px);transform-origin:50% 100%;will-change:transform;z-index:3}
+.pinata-cat img{display:block;width:100%;height:390px;object-fit:contain;object-position:center bottom;filter:brightness(1.04) saturate(1.08) drop-shadow(0 12px 12px #0006);pointer-events:none;user-select:none}
+.pinata-cat.is-hitting{animation:pinata-cat-hit .82s cubic-bezier(.2,.75,.25,1) both}
+.pinata-bubble{position:absolute;z-index:5;top:22px;left:49%;width:min(230px,82%);min-height:64px;margin:0;padding:13px 15px;border:1px solid #a3e63588;border-radius:17px 17px 17px 4px;background:#f4ffe8;color:#26321c;font-size:13px;font-weight:750;line-height:1.4;box-shadow:0 8px 24px #0004}
+.pinata-bubble:after{content:'';position:absolute;left:-9px;bottom:13px;width:17px;height:17px;background:#f4ffe8;border-left:1px solid #a3e63588;border-bottom:1px solid #a3e63588;transform:rotate(45deg)}
+.pinata-target{position:relative;align-self:stretch;display:flex;align-items:flex-start;justify-content:center;min-width:0;transform-origin:50% 0}
+.pinata-target:before{content:'';position:absolute;inset:4% 0 0;background:radial-gradient(ellipse at 50% 45%,var(--tier-glow,#f3ffe6) 0,transparent 67%);opacity:.5}
+.pinata-swing{position:relative;width:min(100%,450px);transform-origin:50% 0;will-change:transform;z-index:2}
+.pinata-swing img{display:block;width:100%;height:425px;object-fit:contain;object-position:center top;filter:brightness(1.04) saturate(1.12) drop-shadow(0 12px 14px #0006);pointer-events:none;user-select:none}
+.pinata-target[data-tier="bronze"] .pinata-swing img,.pinata-queue-item[data-tier="bronze"] img{filter:sepia(.68) saturate(1.85) hue-rotate(345deg) brightness(1.03) drop-shadow(0 0 17px #c47b4d99) drop-shadow(0 12px 14px #0006)}
+.pinata-target[data-tier="silver"] .pinata-swing img,.pinata-queue-item[data-tier="silver"] img{filter:saturate(.18) hue-rotate(180deg) brightness(1.28) contrast(1.08) drop-shadow(0 0 18px #d9e8f599) drop-shadow(0 12px 14px #0006)}
+.pinata-target[data-tier="gold"] .pinata-swing img,.pinata-queue-item[data-tier="gold"] img{filter:sepia(.88) saturate(2.35) hue-rotate(2deg) brightness(1.12) drop-shadow(0 0 20px #ffd84daa) drop-shadow(0 12px 14px #0006)}
+.pinata-target[data-tier="neon"] .pinata-swing img,.pinata-queue-item[data-tier="neon"] img{filter:saturate(1.65) hue-rotate(125deg) brightness(1.14) drop-shadow(0 0 21px #67e8f9bb) drop-shadow(0 12px 14px #0006)}
+.pinata-target[data-tier="obsidian"] .pinata-swing img,.pinata-queue-item[data-tier="obsidian"] img{filter:saturate(1.45) hue-rotate(215deg) brightness(.72) contrast(1.28) drop-shadow(0 0 23px #a855f7cc) drop-shadow(0 12px 14px #0008)}
+.pinata-target.is-hit .pinata-swing{animation:pinata-swing-hit 1.12s cubic-bezier(.2,.7,.25,1) .31s both}
+.pinata-target.is-breaking .pinata-swing{animation:pinata-break .9s cubic-bezier(.15,.72,.25,1) both}
+.pinata-target.is-entering .pinata-swing{animation:pinata-enter .65s cubic-bezier(.16,.8,.25,1) both}
+.pinata-price-badge{position:absolute;z-index:4;left:50%;top:58%;min-width:116px;padding:9px 15px 10px;border:2px solid var(--tier);border-radius:11px;background:linear-gradient(180deg,#252c32f2,#0c1117f5);box-shadow:0 0 0 4px #0b0f0ca8,0 0 25px var(--tier-glow),inset 0 0 16px #ffffff09;transform:translate(-50%,-50%) rotate(-4deg);text-align:center;pointer-events:none}
+.pinata-price-badge small{display:block;color:var(--pinata-text);font-size:9px;font-weight:900;letter-spacing:1.1px;line-height:1.1;white-space:nowrap}
+.pinata-price-badge strong{display:block;margin-top:4px;color:var(--tier);font-size:25px;font-weight:950;line-height:1;letter-spacing:.3px;text-shadow:0 0 13px var(--tier-glow);white-space:nowrap}
+.pinata-target.is-breaking .pinata-price-badge{animation:pinata-badge-break .3s ease-out both}
+.pinata-flash{position:absolute;z-index:6;left:-3%;top:45%;width:150px;aspect-ratio:1;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,#f4ffd9 10%,#c6ff66 20%,#a3e635 32%,#a3e63577 48%,transparent 71%);box-shadow:0 0 45px #b5f36b;mix-blend-mode:screen;transform:scale(.12);filter:blur(.4px)}
+.pinata-target.is-hit .pinata-flash,.pinata-target.is-breaking .pinata-flash{animation:pinata-impact-flash .5s ease-out .31s both}
+.pinata-target.is-breaking .pinata-flash{animation-delay:0s;animation-duration:.72s}
+.pinata-confetti{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+.pinata-confetti i{position:absolute;left:72%;top:43%;width:9px;height:16px;border-radius:2px;background:var(--confetti-color);opacity:0;box-shadow:0 0 10px var(--confetti-color);animation:pinata-confetti-fly 1.35s cubic-bezier(.12,.62,.3,1) var(--confetti-delay) both}
+.pinata-one-hit{position:relative;z-index:8;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 22px;padding:13px 0 16px;color:var(--pinata-muted);font-size:12px;text-align:center}
+.pinata-one-hit strong{color:var(--tier);font-size:12px;letter-spacing:.7px}
+.pinata-one-hit span{color:var(--pinata-muted)}
+.pinata-rewards{margin:18px 0 0;padding:18px 20px;border:1px solid #ffffff12;border-radius:18px;background:#14171d}
+.pinata-rewards h2{margin:0 0 12px;font-size:15px;color:var(--pinata-lime);letter-spacing:.7px}
+.pinata-rewards-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+
+.pinata-rewards-empty{margin:0;color:var(--pinata-muted);font-size:13px}
+.pinata-reward-round{padding:14px;border:1px solid #a3e63544;border-radius:12px;background:#a3e6350b;animation:pinata-reward-in .35s ease-out both}
+.pinata-reward-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pinata-reward-title strong{display:block;color:#dfffab;font-size:18px}
+.pinata-reward-title small{display:block;margin-top:4px;color:var(--pinata-muted);font-size:11px}
+.pinata-reward-stars{flex:none;color:var(--pinata-lime);font-size:21px;font-weight:950;white-space:nowrap}
+.pinata-skin-rewards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
+.pinata-skin-card{min-width:0;overflow:hidden;border:1px solid var(--rarity);border-radius:11px;background:#10151b;animation:pinata-reward-in .35s ease-out both}
+.pinata-skin-art{display:grid;place-items:center;height:82px;padding:8px;background:radial-gradient(circle at 50% 50%,#ffffff12,transparent 70%)}
+.pinata-skin-art img{display:block;width:100%;height:100%;object-fit:contain}
+.pinata-skin-art span{color:var(--pinata-muted);font-size:11px;text-align:center}
+.pinata-skin-card strong{display:block;padding:10px 10px 0;color:var(--pinata-text);font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.pinata-skin-card small{display:block;padding:4px 10px 10px;color:var(--rarity);font-size:10px;font-weight:800}
+.pinata-skin-card .pinata-skin-price{padding-top:0;color:#ffe18b;font-size:11px}
+.pinata-controls{display:grid;grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr);align-items:center;gap:16px;margin-top:16px;padding:20px;border:1px solid #a3e6352e;border-radius:18px;background:var(--pinata-panel)}
+.pinata-control-label{display:block;margin-bottom:8px;color:var(--pinata-muted);font-size:11px;font-weight:850;letter-spacing:1px}
+.pinata-current-info{padding:13px 15px;border-left:3px solid var(--tier);background:#10151b;border-radius:0 11px 11px 0}
+.pinata-current-info strong{display:block;color:var(--tier);font-size:21px;line-height:1.15}
+.pinata-current-info small{display:block;margin-top:5px;color:var(--pinata-muted);font-size:12px}
+.pinata-actions{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);gap:11px}
+.pinata-hit,.pinata-skip{min-height:56px;padding:12px 15px;border-radius:12px;font-weight:950;letter-spacing:.35px;transition:transform .16s ease-out,filter .16s ease-out,border-color .16s ease-out}
+.pinata-hit{border:1px solid #dcffb5;background:var(--pinata-lime);color:#18240e;box-shadow:0 5px 0 #5f7d32}
+.pinata-skip{border:1px solid #ffffff24;background:#252c35;color:var(--pinata-text);box-shadow:0 5px 0 #10141a;font-size:13px}
+.pinata-hit:hover:not(:disabled),.pinata-skip:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+.pinata-skip:hover:not(:disabled){border-color:var(--pinata-lime)}
+.pinata-hit:active:not(:disabled),.pinata-skip:active:not(:disabled){transform:translateY(3px)}
+.pinata-hit:disabled,.pinata-skip:disabled{opacity:.5}
+.pinata-status{grid-column:1/-1;min-height:21px;margin:0;color:var(--pinata-muted);font-size:12px;text-align:center}
+.pinata-status.is-win{color:var(--pinata-lime)}
+.pinata-status.is-error{color:#ff858d}
+.pinata-screen button:focus-visible{outline:3px solid var(--pinata-lime);outline-offset:3px}
+@keyframes pinata-enter{0%{opacity:0;transform:translateX(240px) translateY(-22px) rotate(24deg) scale(.82)}65%{opacity:1;transform:translateX(-14px) translateY(0) rotate(-5deg) scale(1.03)}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes pinata-cat-hit{0%,100%{transform:translateX(0) rotate(0) scale(1)}18%{transform:translateX(-36px) rotate(-12deg) scale(.97,1.03)}38%{transform:translateX(var(--pinata-lunge)) rotate(20deg) scale(1.06,.95)}48%{transform:translateX(calc(var(--pinata-lunge) * .92)) rotate(16deg) scale(1.03,.98)}72%{transform:translateX(-10px) rotate(-4deg) scale(1)}}
+@keyframes pinata-swing-hit{0%{transform:translateX(0) rotate(0) scale(1)}12%{transform:translateX(66px) rotate(29deg) scale(1.07,.93)}30%{transform:translateX(29px) rotate(-22deg) scale(.97,1.03)}48%{transform:translateX(14px) rotate(15deg) scale(1.01,.99)}66%{transform:translateX(6px) rotate(-9deg) scale(1)}82%{transform:translateX(2px) rotate(5deg) scale(1)}100%{transform:translateX(0) rotate(0) scale(1)}}
+@keyframes pinata-impact-flash{0%{opacity:0;transform:scale(.12)}16%{opacity:1;transform:scale(1.35)}36%{opacity:.95;transform:scale(1.7)}100%{opacity:0;transform:scale(2.5)}}
+@keyframes pinata-stage-shake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-5px,2px) rotate(-.25deg)}30%{transform:translate(5px,-2px) rotate(.25deg)}45%{transform:translate(-4px,-1px) rotate(-.18deg)}60%{transform:translate(3px,2px) rotate(.14deg)}75%{transform:translate(-2px,0) rotate(-.08deg)}}
+@keyframes pinata-break{0%{opacity:1;transform:translateX(0) rotate(0) scale(1)}24%{opacity:1;transform:translateX(70px) rotate(28deg) scale(1.14,.86)}58%{opacity:.85;transform:translateX(112px) translateY(-24px) rotate(51deg) scale(.8)}100%{opacity:0;transform:translateX(160px) translateY(54px) rotate(88deg) scale(.12)}}
+@keyframes pinata-badge-break{to{opacity:0;transform:translate(-50%,-50%) rotate(9deg) scale(.7)}}
+@keyframes pinata-confetti-fly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--confetti-x),var(--confetti-y)) rotate(var(--confetti-r)) scale(1.1)}}
+@keyframes pinata-reward-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:760px){.pinata-controls{grid-template-columns:1fr}.pinata-actions{grid-template-columns:minmax(0,1.15fr) minmax(190px,.85fr)}}
+@media(max-width:700px){.pinata-screen{--pinata-lunge:85px}.pinata-scene{min-height:350px;padding:14px 10px 0}.pinata-cat img{height:310px}.pinata-swing img{height:340px}.pinata-bubble{top:12px;left:34%;width:150px;min-height:54px;padding:9px 10px;font-size:11px}.pinata-one-hit{align-items:flex-start;flex-direction:column;gap:4px;margin-inline:14px}.pinata-flash{left:-8%;width:105px}.pinata-price-badge{top:58%;min-width:102px;padding:8px 11px}.pinata-price-badge strong{font-size:22px}.pinata-queue-item img{height:62px}}
+@media(max-width:560px){.pinata-actions{grid-template-columns:1fr}.pinata-hit,.pinata-skip{min-height:52px}.pinata-queue-head{align-items:flex-start;flex-direction:column;gap:4px}.pinata-queue-item strong{font-size:11px}.pinata-queue-price{font-size:13px}}
+@media(max-width:480px){.pinata-screen{--pinata-lunge:85px}.pinata-top{align-items:flex-start}.pinata-heading{align-items:flex-start;flex-direction:column-reverse;gap:9px}.pinata-title{font-size:31px}.pinata-back,.pinata-balance{padding:9px 11px;font-size:12px}.pinata-queue-panel{padding:11px 9px}.pinata-queue{gap:6px}.pinata-queue-item{padding:8px 4px 7px;border-radius:10px}.pinata-queue-position{top:4px;left:4px;padding:2px 4px;font-size:8px}.pinata-queue-item img{height:49px}.pinata-queue-item strong{font-size:10px}.pinata-queue-price{font-size:12px}.pinata-queue-item small{font-size:9px}.pinata-scene{min-height:300px}.pinata-cat img{height:265px}.pinata-swing img{height:290px}.pinata-bubble{left:22%;width:128px;font-size:10px}.pinata-controls,.pinata-rewards{padding:14px}.pinata-one-hit{font-size:11px}.pinata-skin-rewards{grid-template-columns:repeat(2,minmax(0,1fr))}.pinata-price-badge{min-width:92px;padding:7px 9px}.pinata-price-badge small{font-size:8px}.pinata-price-badge strong{font-size:19px}.pinata-flash{left:-12%;width:88px}}
+</style>
+
+<template id="pinata-screen-template">
+<section class="pinata-screen" id="screen-pinata" aria-labelledby="pinataTitle">
+  <div class="pinata-top">
+    <div class="pinata-heading">
+      <button class="pinata-back" id="pinataBack" type="button">← Все режимы</button>
+      <h1 class="pinata-title" id="pinataTitle">ПИНЬЯТА</h1>
+    </div>
+    <span class="pinata-balance" id="pinataBalance" aria-label="Общий баланс звёзд">0 ★</span>
+  </div>
+
+  <section class="pinata-queue-panel" aria-labelledby="pinataQueueTitle">
+    <div class="pinata-queue-head">
+      <h2 id="pinataQueueTitle">ОЧЕРЕДЬ ПИНЬЯТ</h2>
+      <span>текущая активная + 3 следующие</span>
+    </div>
+    <div class="pinata-queue" id="pinataQueue" aria-live="polite"></div>
+  </section>
+
+  <div class="pinata-stage" id="pinataStage" data-tier="normal">
+    <div class="pinata-scene">
+      <div class="pinata-cat-side">
+        <p class="pinata-bubble" id="pinataBubble" aria-live="polite"></p>
+        <div class="pinata-cat" id="pinataCat">
+          <img src="cat-birthday.png" alt="Кот-именинник с битой" draggable="false">
+        </div>
+      </div>
+
+      <div class="pinata-target" id="pinataTarget" data-tier="normal">
+        <div class="pinata-swing">
+          <img id="pinataImage" src="pinata-intact.png" alt="Обычная пиньята-звезда на верёвке" draggable="false">
+          <div class="pinata-price-badge" id="pinataPriceBadge" aria-label="Цена удара">
+            <small id="pinataLevelBadge">ОБЫЧНАЯ</small>
+            <strong id="pinataPrice">★ 100</strong>
+          </div>
+        </div>
+        <span class="pinata-flash" aria-hidden="true"></span>
+      </div>
+
+      <div class="pinata-confetti" id="pinataConfetti" aria-hidden="true"></div>
+    </div>
+
+    <div class="pinata-one-hit">
+      <strong>РАЗБИВАЕТСЯ С 1 УДАРА</strong>
+      <span>Звёзды + гарантированные скины</span>
+    </div>
+  </div>
+
+  <section class="pinata-rewards" aria-labelledby="pinataRewardsTitle">
+    <h2 id="pinataRewardsTitle">ВЫПАВШИЕ НАГРАДЫ</h2>
+    <div class="pinata-rewards-list" id="pinataRewards" aria-live="polite"></div>
+  </section>
+
+  <div class="pinata-controls">
+    <div class="pinata-current-info" id="pinataCurrentInfo" data-tier="normal">
+      <span class="pinata-control-label">ТЕКУЩАЯ ПИНЬЯТА</span>
+      <strong id="pinataCurrentName">Обычная</strong>
+      <small id="pinataCurrentMeta">100 ★ · мгновенный приз с 1 удара</small>
+    </div>
+
+    <div class="pinata-actions">
+      <button class="pinata-hit" id="pinataHit" type="button">УДАРИТЬ · 100 ★</button>
+      <button class="pinata-skip" id="pinataSkip" type="button">Пропустить пиньяту · 50 ★</button>
+    </div>
+
+    <p class="pinata-status" id="pinataStatus" aria-live="polite">Один удар разбивает пиньяту, выдаёт звёзды и гарантированные скины, затем открывает следующую.</p>
+  </div>
+</section>
+</template>
+
+<script>
+(() => {
+  const template = document.getElementById('pinata-screen-template');
+  const view = document.getElementById('view');
+  if (!template || !view || !window.go) return;
+
+  const SKIP_COST = 50;
+  const IMPACT_DELAY = 310;
+  const NEXT_DELAY = 2050;
+  const MAX_HITS = 1;
+  const LEVELS = [
+  { id: 'normal', name: 'Обычная', cost: 100, hits: MAX_HITS, weight: 22, skinCount: new Array(1, 1), rarityWeights: { consumer: 70, industrial: 28, milspec: 2 } },
+  { id: 'bronze', name: 'Бронзовая', cost: 250, hits: MAX_HITS, weight: 19, skinCount: new Array(1, 2), rarityWeights: { industrial: 80, milspec: 19, restricted: 1 } },
+  { id: 'silver', name: 'Серебряная', cost: 600, hits: MAX_HITS, weight: 18, skinCount: new Array(2, 2), rarityWeights: { milspec: 88, restricted: 11, classified: 1 } },
+  { id: 'gold', name: 'Золотая', cost: 1500, hits: MAX_HITS, weight: 16, skinCount: new Array(2, 3), rarityWeights: { restricted: 85, classified: 14, covert: 1 } },
+  { id: 'neon', name: 'Неоновая', cost: 3000, hits: MAX_HITS, weight: 13, skinCount: new Array(3, 3), rarityWeights: { classified: 80, covert: 18, contraband: 1, special: 1 } },
+  { id: 'obsidian', name: 'Обсидиановая', cost: 5000, hits: MAX_HITS, weight: 12, skinCount: new Array(3, 4), rarityWeights: { covert: 65, classified: 25, contraband: 5, special: 5 } }
+];
+
+
+
+
+  const round = { busy: false, rewards: [], token: 0 };
+  const queue = [];
+  let pinataSerial = 0;
+
+  const phrases = {
+    start: [
+      'Достанем конфетти и звёзды!',
+      'Бита заряжена. Начинаем вечеринку!',
+      'Эта звезда точно что-то прячет!'
+    ],
+    hit: [
+      'Хороший удар! Ещё!',
+      'Слышишь треск? Продолжаем!',
+      'Почти добрались до сюрприза!',
+      'Вот это размах!'
+    ],
+    break: [
+      'Вот это салют! Забираем награду!',
+      'Пиньята разлетелась — звёзды наши!',
+      'Ура! Конфетти и призы!'
+    ]
+  };
+
+  const pinataCard = `<article class="card pinata-mode-card" data-pinata-card>
+    <div class="art pinata-card-art">
+      <img src="pinata-intact.png" alt="" decoding="async" loading="lazy" draggable="false">
+    </div>
+    <div class="pad">
+      <h3>Пиньята</h3>
+      <p>Разбивай пиньяты шести уровней с одного удара и забирай звёзды вместе со скинами.</p>
+      <button type="button" data-page="pinata">Играть</button>
+    </div>
+  </article>`;
+
+  const el = id => document.getElementById(id);
+  const numberFormat = new Intl.NumberFormat('ru-RU');
+  const money = value => numberFormat.format(Math.max(0, Math.floor(Number(value) || 0)));
+  const randomPhrase = type => {
+    const lines = phrases[type];
+    return lines[Math.floor(Math.random() * lines.length)];
+  };
+
+  function pickLevel() {
+    let roll = Math.random() * LEVELS.reduce((sum, level) => sum + level.weight, 0);
+    for (const level of LEVELS) {
+      roll -= level.weight;
+      if (roll < 0) return level;
+    }
+    return LEVELS[0];
+  }
+
+  function createPinata(level = pickLevel()) {
+    return { uid: ++pinataSerial, levelId: level.id };
+  }
+
+  function levelFor(item) {
+    return LEVELS.find(level => level.id === item?.levelId) || LEVELS[0];
+  }
+
+  function ensureQueue() {
+    if (!queue.length) queue.push(createPinata(LEVELS[0]));
+    while (queue.length < 4) queue.push(createPinata());
+  }
+
+  function activeLevel() {
+    ensureQueue();
+    return levelFor(queue[0]);
+  }
+
+  const spriteCache = new Map();
+
+  function prepareSprite(path) {
+    if (spriteCache.has(path)) return spriteCache.get(path);
+
+    const promise = new Promise(resolve => {
+      const source = new Image();
+
+      source.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = source.naturalWidth;
+          canvas.height = source.naturalHeight;
+
+          const context = canvas.getContext('2d', { willReadFrequently: true });
+          context.drawImage(source, 0, 0);
+
+          const image = context.getImageData(0, 0, canvas.width, canvas.height);
+          const pixels = image.data;
+          const width = canvas.width;
+          const height = canvas.height;
+          const total = width * height;
+          const background = new Uint8Array(total);
+          const queue = new Uint32Array(total);
+
+          let head = 0;
+          let tail = 0;
+
+          const isWhite = index => {
+            const offset = index * 4;
+            const red = pixels[offset];
+            const green = pixels[offset + 1];
+            const blue = pixels[offset + 2];
+
+            return Math.min(red, green, blue) >= 236
+              && Math.max(red, green, blue) - Math.min(red, green, blue) <= 24;
+          };
+
+          const seed = index => {
+            if (index < 0 || index >= total || background[index] || !isWhite(index)) return;
+            background[index] = 1;
+            queue[tail++] = index;
+          };
+
+          for (let x = 0; x < width; x++) {
+            seed(x);
+            seed((height - 1) * width + x);
+          }
+
+          for (let y = 0; y < height; y++) {
+            seed(y * width);
+            seed(y * width + width - 1);
+          }
+
+          while (head < tail) {
+            const index = queue[head++];
+            pixels[index * 4 + 3] = 0;
+
+            const x = index % width;
+
+            if (x > 0) seed(index - 1);
+            if (x + 1 < width) seed(index + 1);
+            if (index >= width) seed(index - width);
+            if (index + width < total) seed(index + width);
+          }
+
+          for (let index = 0; index < total; index++) {
+            if (!background[index]) continue;
+
+            const x = index % width;
+            const y = Math.floor(index / width);
+
+            for (let oy = -1; oy <= 1; oy++) {
+              for (let ox = -1; ox <= 1; ox++) {
+                const nx = x + ox;
+                const ny = y + oy;
+
+                if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
+
+                const next = ny * width + nx;
+                if (background[next]) continue;
+
+                const offset = next * 4;
+                const brightest = Math.max(
+                  pixels[offset],
+                  pixels[offset + 1],
+                  pixels[offset + 2]
+                );
+
+                if (brightest > 205) {
+                  pixels[offset + 3] = Math.min(
+                    pixels[offset + 3],
+                    Math.max(0, (245 - brightest) * 6)
+                  );
+                }
+              }
+            }
+          }
+
+          context.putImageData(image, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        } catch (error) {
+          resolve(path);
+        }
+      };
+
+      source.onerror = () => resolve(path);
+      source.src = path;
+    });
+
+    spriteCache.set(path, promise);
+    return promise;
+  }
+
+  async function setSprite(image, path) {
+    if (!image) return;
+
+    image.dataset.sprite = path;
+    image.src = path;
+
+    const transparent = await prepareSprite(path);
+
+    if (image.isConnected && image.dataset.sprite === path) {
+      image.src = transparent;
+    }
+  }
+
+  function installCard() {
+    if (current !== 'home' && current !== 'games') return;
+
+    const grid = view.querySelector('.loft-arcade-grid');
+
+    if (grid && !grid.querySelector('[data-pinata-card]')) {
+      grid.insertAdjacentHTML('beforeend', pinataCard);
+      setSprite(grid.querySelector('[data-pinata-card] img'), 'pinata-intact.png');
+    }
+  }
+
+  function say(type) {
+    const bubble = el('pinataBubble');
+    if (bubble) bubble.textContent = randomPhrase(type);
+  }
+
+  function setStatus(text, type = '') {
+    const status = el('pinataStatus');
+    if (!status) return;
+
+    status.textContent = text;
+    status.className = 'pinata-status' + (type ? ' is-' + type : '');
+  }
+
+  function paintBalance() {
+    if (el('pinataBalance')) {
+      el('pinataBalance').textContent = money(state.stars) + ' ★';
+    }
+  }
+
+  function paintControls() {
+    const level = activeLevel();
+
+    if (el('pinataHit')) {
+      el('pinataHit').textContent = 'УДАРИТЬ · ' + money(level.cost) + ' ★';
+      el('pinataHit').disabled = round.busy;
+    }
+
+    if (el('pinataSkip')) {
+      el('pinataSkip').textContent = 'Пропустить пиньяту · ' + SKIP_COST + ' ★';
+      el('pinataSkip').disabled = round.busy;
+    }
+  }
+
+  function paintQueue() {
+    ensureQueue();
+    const container = el('pinataQueue');
+    if (!container) return;
+
+    container.innerHTML = queue.slice(0, 4).map((item, index) => {
+      const level = levelFor(item);
+      return `<article class="pinata-queue-item${index === 0 ? ' is-active' : ''}" data-tier="${level.id}"${index === 0 ? ' aria-current="true"' : ''}>
+        <span class="pinata-queue-position">${index === 0 ? 'СЕЙЧАС' : 'ДАЛЕЕ +' + index}</span>
+        <img src="pinata-intact.png" alt="" draggable="false">
+        <strong>${level.name}</strong>
+        <span class="pinata-queue-price">★ ${money(level.cost)}</span>
+        <small>1 удар · скины внутри</small>
+      </article>`;
+    }).join('');
+
+    container.querySelectorAll('img').forEach(image => setSprite(image, 'pinata-intact.png'));
+  }
+
+  function paintRound() {
+    const level = activeLevel();
+    const target = el('pinataTarget');
+    const stage = el('pinataStage');
+    const currentInfo = el('pinataCurrentInfo');
+
+    if (target) target.dataset.tier = level.id;
+    if (stage) stage.dataset.tier = level.id;
+    if (currentInfo) currentInfo.dataset.tier = level.id;
+
+    paintBalance();
+
+    if (el('pinataLevelBadge')) el('pinataLevelBadge').textContent = level.name.toUpperCase();
+    if (el('pinataPrice')) el('pinataPrice').textContent = '★ ' + money(level.cost);
+    if (el('pinataCurrentName')) el('pinataCurrentName').textContent = level.name;
+    if (el('pinataCurrentMeta')) {
+      el('pinataCurrentMeta').textContent = money(level.cost) + ' ★ · мгновенный приз с 1 удара';
+    }
+
+    if (el('pinataImage')) {
+      const image = el('pinataImage');
+      const path = 'pinata-intact.png';
+      if (image.dataset.sprite !== path) setSprite(image, path);
+      image.alt = level.name + ' пиньята-звезда, разбивается с одного удара';
+    }
+
+    paintControls();
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function paintRewards() {
+    const list = el('pinataRewards');
+    if (!list) return;
+
+    list.innerHTML = round.rewards.length
+      ? round.rewards.slice(0, 6).map(reward => `
+        <section class="pinata-reward-round">
+          <div class="pinata-reward-head">
+            <div class="pinata-reward-title">
+              <strong>${escapeHtml(reward.level)} · ${reward.skins.length} ${skinWord(reward.skins.length)}</strong>
+              <small>Ставка ${money(reward.bet)} ★ · звёзды ×${reward.multiplier.toFixed(2).replace('.', ',')}</small>
+            </div>
+            <span class="pinata-reward-stars">+${money(reward.prize)} ★</span>
+          </div>
+          <div class="pinata-skin-rewards">
+            ${reward.skins.map(skin => {
+              const rarity = SKIN_RARITIES[skin.rarity] || SKIN_RARITIES.consumer;
+              const name = escapeHtml(skin.name);
+              const image = escapeHtml(skin.image || '');
+              return `<article class="pinata-skin-card" style="--rarity:${rarity.color}">
+                <div class="pinata-skin-art">
+                  ${image
+                    ? `<img src="${image}" alt="${name}" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Изображение недоступно</span>`
+                    : '<span>CS2 · изображение не загружено</span>'}
+                </div>
+                <strong>${name}</strong>
+                <small>${escapeHtml(rarity.label)}</small>
+                <small class="pinata-skin-price">${money(getSkinPrice(skin.name))} ★</small>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>`).join('')
+      : '<p class="pinata-rewards-empty">Разбей пиньяту одним ударом — здесь появятся звёзды и карточки гарантированных скинов.</p>';
+  }
+
+  function skinWord(value) {
+    const mod10 = value % 10;
+    const mod100 = value % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'скин';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'скина';
+    return 'скинов';
+  }
+
+   function rollPrize(bet) {
+    const roll = Math.random();
+    const isExpensive = bet >= 1500;
+    let multiplier;
+    let kind;
+
+    if (isExpensive) {
+      if (roll < .82) {
+        multiplier = .10 + Math.random() * .18;
+        kind = 'small';
+      } else if (roll < .985) {
+        multiplier = .65 + Math.random() * .25;
+        kind = 'even';
+      } else {
+        multiplier = 1.4 + Math.random() * .8;
+        kind = 'jackpot';
+      }
+    } else {
+      if (roll < .72) {
+        multiplier = .20 + Math.random() * .35;
+        kind = 'small';
+      } else if (roll < .97) {
+        multiplier = .95 + Math.random() * .25;
+        kind = 'even';
+      } else {
+        multiplier = 1.8 + Math.random() * 1.4;
+        kind = 'jackpot';
+      }
+    }
+
+    return {
+      multiplier,
+      kind,
+      prize: Math.round(bet * multiplier)
+    };
+  }
+
+  function randomInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
+  function pickRarity(weights) {
+    const entries = Object.entries(weights);
+    let roll = Math.random() * entries.reduce((sum, entry) => sum + entry[1], 0);
+    for (const [rarity, weight] of entries) {
+      roll -= weight;
+      if (roll < 0) return rarity;
+    }
+    return entries[0][0];
+  }
+
+  function pickSkin(rarity) {
+    const normalized = rarity === 'mil-spec' ? 'milspec' : rarity;
+    const pool = skinGallery.filter(skin => skin.rarity === normalized);
+    const fallback = skinGallery.filter(skin => Object.prototype.hasOwnProperty.call(SKIN_RARITIES, skin.rarity));
+    const source = pool.length ? pool : fallback;
+    return source[Math.floor(Math.random() * source.length)] || skinGallery[0];
+  }
+
+  function rollSkins(level) {
+    const count = randomInt(level.skinCount[0], level.skinCount[1]);
+    return Array.from({ length: count }, () => pickSkin(pickRarity(level.rarityWeights))).filter(Boolean);
+  }
+
+  function launchConfetti() {
+    const container = el('pinataConfetti');
+    if (!container) return;
+
+    const colors = ['#a3e635', '#d9f99d', '#f7fee7', '#65a30d', '#b5f36b'];
+
+    container.innerHTML = Array.from({ length: 48 }, (_, index) => {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 90 + Math.random() * 260;
+      const x = Math.round(Math.cos(angle) * distance);
+      const y = Math.round(Math.sin(angle) * distance + 150);
+      const rotation = Math.round(Math.random() * 900 - 450);
+      const delay = (Math.random() * .16).toFixed(2);
+      const color = colors[index % colors.length];
+
+      return `<i style="--confetti-x:${x}px;--confetti-y:${y}px;--confetti-r:${rotation}deg;--confetti-delay:${delay}s;--confetti-color:${color}"></i>`;
+    }).join('');
+  }
+
+  function restartAnimation(node, className) {
+    if (!node) return;
+
+    node.classList.remove(className);
+    void node.offsetWidth;
+    node.classList.add(className);
+  }
+
+  function clearImpactVisuals() {
+    el('pinataTarget')?.classList.remove('is-hit', 'is-breaking', 'is-entering');
+    el('pinataCat')?.classList.remove('is-hitting');
+    el('pinataStage')?.classList.remove('is-shaking');
+    if (el('pinataConfetti')) el('pinataConfetti').innerHTML = '';
+  }
+
+  function finishVisualRound(token) {
+    if (token !== round.token) return;
+
+    queue.shift();
+    ensureQueue();
+    round.busy = false;
+
+    clearImpactVisuals();
+    paintRound();
+    paintQueue();
+    restartAnimation(el('pinataTarget'), 'is-entering');
+
+    const next = activeLevel();
+    say('start');
+    setStatus('Следующая: ' + next.name + '. Один удар за ' + money(next.cost) + ' ★ — звёзды и скины сразу твои.', 'win');
+  }
+
+  function skipCurrent() {
+    if (round.busy) return;
+
+    const balance = Math.floor(Number(state.stars) || 0);
+    if (balance < SKIP_COST) {
+      setStatus('Для пропуска нужно ' + SKIP_COST + ' ★.', 'error');
+      return;
+    }
+
+    const skipped = activeLevel();
+    state.stars = balance - SKIP_COST;
+    queue.shift();
+    ensureQueue();
+    round.token += 1;
+
+    save();
+    clearImpactVisuals();
+    paintRound();
+    paintQueue();
+    restartAnimation(el('pinataTarget'), 'is-entering');
+
+    const next = activeLevel();
+    PlayloftAudio.click();
+    PlayloftHaptic.light();
+    say('start');
+    setStatus(skipped.name + ' пропущена за ' + SKIP_COST + ' ★. Теперь активна: ' + next.name + ' · один удар ' + money(next.cost) + ' ★.');
+  }
+
+  function hit() {
+    if (round.busy) return;
+
+    const level = activeLevel();
+    const bet = level.cost;
+    const balance = Math.floor(Number(state.stars) || 0);
+
+    if (bet > balance) {
+      setStatus('Недостаточно звёзд: нужно ' + money(bet) + ' ★. Можно пропустить пиньяту за ' + SKIP_COST + ' ★.', 'error');
+      return;
+    }
+
+    round.busy = true;
+    round.token += 1;
+    const token = round.token;
+    const reward = rollPrize(bet);
+    const skins = rollSkins(level);
+
+    state.stars = balance - bet + reward.prize;
+    state.games = Math.floor(Number(state.games) || 0) + 1;
+    if (!Array.isArray(state.savedSkins)) state.savedSkins = [];
+    skins.forEach(skin => state.savedSkins.push(skin.name));
+
+    round.rewards.unshift({
+      ...reward,
+      bet,
+      level: level.name,
+      skins
+    });
+
+    save();
+    paintBalance();
+    paintControls();
+    setStatus('Кот мгновенно замахивается битой…');
+
+    const cat = el('pinataCat');
+    const target = el('pinataTarget');
+    const stage = el('pinataStage');
+
+    cat?.classList.remove('is-hitting');
+    target?.classList.remove('is-hit', 'is-breaking', 'is-entering');
+    stage?.classList.remove('is-shaking');
+
+    restartAnimation(cat, 'is-hitting');
+    restartAnimation(stage, 'is-shaking');
+
+    setTimeout(() => {
+      if (token !== round.token) return;
+
+      restartAnimation(target, 'is-breaking');
+      launchConfetti();
+      PlayloftAudio.win();
+      PlayloftHaptic.success();
+      say('break');
+      paintRewards();
+
+      const skinNames = skins.map(skin => skin.name).join(', ');
+      setStatus(
+        level.name + ' разбита с 1 удара! Выпало ' + money(reward.prize) + ' ★ и ' + skins.length + ' ' + skinWord(skins.length) + ': ' + skinNames + '.',
+        'win'
+      );
+    }, IMPACT_DELAY);
+
+    setTimeout(() => finishVisualRound(token), NEXT_DELAY);
+  }
+
+  function mount() {
+    const root = el('screen-pinata');
+    if (!root) return;
+
+    el('pinataBack').onclick = () => window.go('games');
+    el('pinataHit').onclick = hit;
+    el('pinataSkip').onclick = skipCurrent;
+
+    setSprite(root.querySelector('.pinata-cat img'), 'cat-birthday.png');
+
+    paintRound();
+    paintQueue();
+    paintRewards();
+    say('start');
+  }
+
+  const previousGo = window.go;
+
+  window.go = function (page) {
+    if (page !== 'pinata') {
+      const result = previousGo(page);
+      installCard();
+      return result;
+    }
+
+    const result = previousGo('games');
+
+    current = 'pinata';
+    view.dataset.page = 'pinata';
+    el('crumb').textContent = 'Пиньята';
+
+    view.replaceChildren(template.content.cloneNode(true));
+
+    window.scrollTo(0, 0);
+    mount();
+
+    return result;
+  };
+
+  installCard();
+})();
+</script></body></html>

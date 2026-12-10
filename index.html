@@ -6144,7 +6144,7 @@ three/build/three.module.js:
    *)
 */
 
-const STUDIO_CONFIG={spinMs:3600,effectsMs:2500,repetitions:2,baseRepetition:0};
+const STUDIO_CONFIG={spinMs:4000,effectsMs:2500,repetitions:10,baseRepetition:2};
 const SPIN_MODES=['FREE','1X','2X','5X','10X'];
 const idlePhrases=['Нож сам себя не выбьет','Жми кнопку, погнали!','Посмотрим, что выпадет сейчас'];
 const winPhrases=['Забирай, заслужил!','Вот это лут!','Отличный дроп!'];
@@ -6206,7 +6206,7 @@ function updateMovingCenter(now){
  try{
   const elapsed=Math.max(0,now-spinStart),progress=spinDuration?Math.min(1,elapsed/spinDuration):1,eased=1-Math.pow(1-progress,4),updateCenter=now-lastCenterUpdate>90;
   if(selectedMode==='1X'&&!anticipationDone&&progress<1&&spinDuration-elapsed<=650)startRouletteAnticipation();
-for(const row of reelRows){const x=row.startX+(row.targetX-row.startX)*eased;row.track.style.transform=`translate3d(${x}px,0,0)`;if(updateCenter){const index=(row.viewportWidth/2-x-row.width/2)/row.step;highlightReel(row,index)}}
+for(const row of reelRows){const x=row.startX+(row.targetX-row.startX)*eased;row.track.style.transform=`translate3d(${x}px,0,0)`;}	
   if(updateCenter){lastCenterUpdate=now;if(modeCount()===1)updateResultName()}
   if(progress>=1){finishSpin(spinSession);return}
   reelAnimationFrame=requestAnimationFrame(updateMovingCenter);
@@ -6242,8 +6242,10 @@ function spinRandomSkin(){
 clearInterval(bubbleTimer);clearInterval(cooldownTimer);clearTimeout(spinFinishTimer);clearInterval(spinWatchdog);cancelAnimationFrame(reelAnimationFrame);
  $('#purpleBubble').textContent='Погнали! Удача любит смелых!';$('#loftStatus').textContent=modeCount()>1?`Запускаем ${modeCount()} лент…`:'Лента ускоряется…';$('#glassCracks').replaceChildren();$('#moneyParticles').replaceChildren();$('#studioStage').classList.remove('is-winner');
  const reduce=false;spinDuration=reduce?0:STUDIO_CONFIG.spinMs;spinStart=performance.now();spinPausedAt=0;lastCenterUpdate=0;
- for(const row of reelRows){cacheReelMetrics(row);const startSkin=((row.currentIndex%n)+n)%n,winIndex=getRandomSkinIndexByRarity(),forwardDistance=n+winIndex-startSkin;const t=Math.round(row.currentIndex)+forwardDistance,c=row.track.children;if(c[t])c[t].outerHTML=reelCard(skinGallery[winIndex],t,row);row.winIndex=winIndex
-;if(forwardDistance>=n/2){row.startIndex=startSkin;row.targetIndex=n+winIndex}else{row.startIndex=n+startSkin;row.targetIndex=winIndex}row.startX=rowX(row,row.startIndex);row.targetX=rowX(row,row.targetIndex);const winItem=skinGallery[winIndex],nearMissIndex=Math.round(row.targetIndex)-1;
+ for(const row of reelRows){cacheReelMetrics(row);const startSkin=((row.currentIndex%n)+n)%n,winIndex=getRandomSkinIndexByRarity();const minSafeRepeat=2,fullLaps=2;row.startIndex=minSafeRepeat*n+startSkin;row.targetIndex=row.startIndex+fullLaps*n+((winIndex-startSkin+n)%n);row.winIndex=winIndex;for(const el of row.track.children)el.classList.remove('is-center','is-winner','is-active','active','is-highlighted');
+const targetCard=row.track.children[row.targetIndex];if(targetCard)targetCard.outerHTML=reelCard(skinGallery[winIndex],row.targetIndex,row);const jitter=(Math.random()-0.5)*(row.width*0.64);row.startX=rowX(row,row.startIndex);row.targetX=rowX(row,row.targetIndex)+jitter;const winItem=skinGallery[winIndex],nearMissIndex=Math.round(row.targetIndex)-1;
+
+
 if(nearMissIndex>=0&&['consumer','industrial','mil-spec'].includes(winItem.rarity)&&Math.random()<0.85){
   const rareSkins=skinGallery.filter(item=>['covert','contraband','special','classified'].includes(item.rarity));
   const previousCard=row.track.children[nearMissIndex];
@@ -6264,14 +6266,11 @@ function finishSpin(token){
 
 ;cancelAnimationFrame(reelAnimationFrame);clearInterval(spinWatchdog);clearTimeout(spinFinishTimer);openState='celebrating';
  const n=skinGallery.length,items=[];
- for(const row of reelRows){const b=STUDIO_CONFIG.baseRepetition*n+row.winIndex,t=Math.round(row.targetIndex),c=row.track.children;for(let d=-4;d<=4;d++)if(c[b+d]&&c[t+d]){c[b+d].innerHTML=c[t+d].innerHTML;c[b+d].className=c[t+d].className;c[b+d].setAttribute('style',c[t+d].getAttribute('style')||'');c[b+d].dataset.rarity=c[t+d].dataset.rarity}
-row.currentIndex=b;
-
-row.startIndex=row.targetIndex=row.currentIndex;row.startX=row.targetX=rowX(row,row.currentIndex);positionRow(row,row.currentIndex);highlightReel(row,row.currentIndex,true);items.push(skinGallery[row.winIndex])}
+ for(const row of reelRows){row.currentIndex=Math.round(row.targetIndex);row.startIndex=row.targetIndex=row.currentIndex;row.startX=row.targetX;row.track.style.transform=`translate3d(${row.targetX}px,0,0)`;highlightReel(row,row.currentIndex,true);items.push(skinGallery[row.winIndex])}
  selectedSkin=reelRows[0]?.winIndex||0;state.savedSkins.push(...items.map(item=>item.name));if(selectedMode==='FREE')state.freeSpinReadyAt=Date.now()+86400000;save();renderSpinResults(items);$('#purpleBubble').textContent=winPhrases[Math.floor(Math.random()*winPhrases.length)];$('#loftStatus').textContent=items.length===1?`Выпал: ${items[0].name} · добавлен в коллекцию`:`Получено предметов: ${items.length} · коллекция сохранена`;updateResultName();updateInterface();celebrateWin(items);
  spinFinishTimer=setTimeout(()=>{if(token!==session||current!=='showcase'||openState!=='celebrating')return;openState='idle';spinCommitted=false;startCooldownTicker();startBubbleRotation();updateInterface()},STUDIO_CONFIG.effectsMs);
 }
-function failSpin(token,message){if(token!==session||current!=='showcase')return;cancelAnimationFrame(reelAnimationFrame);clearInterval(spinWatchdog);clearTimeout(spinFinishTimer);openState='idle';spinCommitted=false;for(const row of reelRows)positionRow(row,row.currentIndex);$('#loftStatus').textContent=message;startCooldownTicker();startBubbleRotation();updateInterface()}
+function failSpin(token,message){if(token!==session||current!=='showcase')return;cancelAnimationFrame(reelAnimationFrame);clearInterval(spinWatchdog);clearTimeout(spinFinishTimer);openState='idle';spinCommitted=false;$('#loftStatus').textContent=message;startCooldownTicker();startBubbleRotation();updateInterface()}
 function renderSpinResults(items){const container=$('#spinResults');if(!container)return;container.innerHTML=`<strong class="spin-results-title">Получено предметов: ${items.length}</strong><div class="spin-results-grid">${items.map((item,index)=>`<article class="spin-result-card" style="--i:${index}">${skinArt(item)}<span>${item.name}</span></article>`).join('')}</div>`}
 function selectMode(mode){if(openState!=='idle'||!SPIN_MODES.includes(mode)||(mode==='FREE'&&freeRemaining()>0))return;selectedMode=mode;$('#spinResults').replaceChildren();$('#loftStatus').textContent=mode==='FREE'?'Бесплатный режим выбран':`Количество предметов: ${modeCount()}`;renderReelRows();updateInterface()}
 function freeRemaining(){return Math.max(0,Number(state.freeSpinReadyAt||0)-Date.now())}
